@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Encryption & Decryption</title>
+	<link th:href="@{/css/style.css}" rel="stylesheet">
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+	<div class="header">
+		<div class="logo">
+			<img th:src="@{/images/tech-anand-rathi-logo.png}" alt="Logo Image">
+		</div>
+		<div>
+			<button onclick="logout()">Logout</button>
+		</div>
+	</div>
+
+	<div class="main-container">
+		<div class="sidebar">
+			<label>Select Language</label>
+			<select id="languageDropdown" class="dropdown">
+				<option>Select Language</option>
+				<option>Java1.8</option>
+				<option>Java17</option>
+				<option>Java21</option>
+				<option>.NET</option>
+				<!--<option>Python</option>-->
+				<option>TypeScript/Js</option>
+			</select>
+			<!--<label>Select Version:</label>
+			<select id="versionDropdown" class="dropdown"></select><br><br><br>-->
+			<button id="downloadJar">Download Library</button>
+		</div>
+
+		<div class="content">
+			<div id="mybox">
+				<h2>Encrypt & Decrypt Text Online</h2>
+				<label>Choose Operation:</label>
+				<input type="radio" id="encryptOption" name="operation" value="encryption" checked>
+				<label for="encryptOption">Encryption</label>
+				<input type="radio" id="decryptOption" name="operation" value="decryption">
+				<label for="decryptOption">Decryption</label><br><br>
+				<label>Select Version:</label>
+				<select id="versionDropdown" class="dropdown"></select>
+			</div>
+			<div id="encryptionSection" class="box">
+				<h2>Text Encryption</h2>
+				<label>Enter Plain Text:</label>
+				<textarea id="plainText" placeholder="Enter plain text"></textarea>
+				<input type="text" id="encryptKeyInput" placeholder="Enter secret key" required>
+				<input type="text" id="encryptSaltInput" placeholder="Enter salt" required>
+				<button id="encryptBtn">Encrypt</button>
+				<label>Encrypted Output</label>
+				<textarea id="encryptedText" placeholder="Result goes here" readonly></textarea>
+			</div>
+
+			<div id="decryptionSection" class="box" style="display: none;">
+				<h2>Text Decryption</h2>
+				<label>Enter Encrypted Text:</label>
+				<textarea id="cipherText" placeholder="Enter encrypted text"></textarea>
+				<input type="text" id="decryptKeyInput" placeholder="Enter secret key" required>
+				<input type="text" id="decryptSaltInput" placeholder="Enter salt" required>
+				<button id="decryptBtn">Decrypt</button>
+				<label>Decrypted Text</label>
+				<textarea id="decryptedText" placeholder="Decrypted result" readonly></textarea>
+			</div>
+		</div>
+	</div>
+	<script>
+		$(document).ready(function () {
+			$("input[name='operation']").change(function () {
+				let selectedOperation = $("input[name='operation']:checked").val();
+				if (selectedOperation === "encryption") {
+					$("#encryptionSection").show();
+					$("#decryptionSection").hide();
+				} else {
+					$("#encryptionSection").hide();
+					$("#decryptionSection").show();
+				}
+			});
+		});
+		function logout() {
+			fetch('/logout', {method: 'POST', credentials: 'same-origin'}) 
+				.then(response => {
+					if (response.ok) {
+						window.location.href = "/login?logout";
+					}
+				})
+				.catch(error => console.error('Logout failed:', error));
+		}
+	</script>
+	<script th:src="@{/js/script.js}" defer></script>
+</body>
+</html>

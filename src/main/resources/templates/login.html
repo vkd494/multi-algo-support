@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>Login / Register</title>
+	<style>
+		body {
+			background: #f8f8f8;
+			font-family: 'Titillium Web', sans-serif;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 100vh;
+		}
+
+		.form-container {
+			background: rgba(19, 35, 47, 0.9);
+			padding: 100px;
+			max-width: 600px;
+			border-radius: 8px;
+			box-shadow: 0 4px 10px 4px rgba(19, 35, 47, 0.3);
+			text-align: center;
+		}
+
+		.tab-group {
+			display: flex;
+			justify-content: space-between;
+			margin-bottom: 20px;
+		}
+
+		.tab {
+			width: 50%;
+			padding: 15px;
+			background: rgba(160, 179, 176, 0.25);
+			color: #a0b3b0;
+			text-align: center;
+			cursor: pointer;
+			border: none;
+			font-size: 18px;
+			transition: background 0.3s;
+		}
+
+		.tab.active {
+			background: #1ab188;
+			color: white;
+		}
+
+		.form-content {
+			display: none;
+		}
+
+		.form-content.active {
+			display: block;
+		}
+
+		.input-group {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			margin-bottom: 15px;
+		}
+
+		.input-group input {
+			flex: 1;
+			padding: 10px;
+			font-size: 16px;
+			border-radius: 4px;
+			border: 1px solid #ccc;
+		}
+
+		.full-width {
+			width: 100%;
+		}
+
+		.button {
+			width: 100%;
+			padding: 12px;
+			background: #1ab188;
+			color: white;
+			border: none;
+			font-size: 16px;
+			cursor: pointer;
+			margin-top: 10px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="form-container">
+		<div class="tab-group">
+			<button class="tab active" onclick="showTab('signup')">Sign Up</button>
+			<button class="tab" onclick="showTab('login')">Log In</button>
+		</div>
+		<div id="signup" class="form-content active">
+			<form action="/register" method="post" onsubmit="return validatePassword()">
+				<div class="input-group">
+					<input type="text" name="Username" placeholder="Username" required>
+					<input type="password" id="password" name="password" placeholder="Password" class="full-width"
+						required>
+				</div>
+				<span id="password-error" style="color: red; display: none;">
+					Password must be 6-20 characters long,
+					start with a capital letter,
+					and contain at least one special character (@#$%^&*).
+				</span>
+				<button type="submit" class="button">Register</button>
+			</form>
+		</div>
+		<div id="login" class="form-content">
+			<form action="/login" method="post">
+				<div class="input-group">
+					<input type="text" name="username" placeholder="Username" class="full-width" required>
+					<input type="password" id="password" name="password" placeholder="Password" class="full-width"
+						required>
+				</div>
+				<button type="submit" class="button">Log In</button>
+			</form>
+		</div>
+	</div>
+
+	<script>
+		function showTab(tab) {
+			document.querySelectorAll('.form-content').forEach(content => {
+				content.classList.remove('active');
+			});
+			document.querySelector(`#${tab}`).classList.add('active');
+
+			document.querySelectorAll('.tab').forEach(button => {
+				button.classList.remove('active');
+			});
+			document.querySelector(`[onclick="showTab('${tab}')"]`).classList.add('active');
+		}
+		function validatePassword() {
+			const password = document.getElementById("password").value;
+			const passwordError = document.getElementById("password-error");
+			const passwordPattern = /^[A-Z][A-Za-z0-9@#$%^&*]{5,19}$/;
+
+			if (!passwordPattern.test(password)) {
+				passwordError.style.display = "block";
+				return false; // Prevent form submission
+			} else {
+				passwordError.style.display = "none";
+				return true;
+			}
+		}
+		window.onload = function () {
+			const urlParams = new URLSearchParams(window.location.search);
+			if (urlParams.get('success') === 'true') {
+				alert("Register Successfully. Login with valid credentials :-)");
+			}
+		};
+	</script>
+</body>
+
+</html>
